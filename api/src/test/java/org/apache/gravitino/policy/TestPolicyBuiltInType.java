@@ -51,4 +51,19 @@ public class TestPolicyBuiltInType {
     Assertions.assertEquals(
         IcebergDataCompactionContent.class, Policy.BuiltInType.ICEBERG_COMPACTION.contentClass());
   }
+
+  @Test
+  void testFromPolicyTypeReturnsIcebergSnapshotTtl() {
+    Assertions.assertEquals(
+        Policy.BuiltInType.ICEBERG_SNAPSHOT_TTL,
+        Policy.BuiltInType.fromPolicyType("system_iceberg_snapshot_ttl"));
+  }
+
+  @Test
+  void testIcebergSnapshotTtlPolicyTypeAndContentClass() {
+    Assertions.assertEquals(
+        "system_iceberg_snapshot_ttl", Policy.BuiltInType.ICEBERG_SNAPSHOT_TTL.policyType());
+    Assertions.assertEquals(
+        IcebergSnapshotTtlContent.class, Policy.BuiltInType.ICEBERG_SNAPSHOT_TTL.contentClass());
+  }
 }

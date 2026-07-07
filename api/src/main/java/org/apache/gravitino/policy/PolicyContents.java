@@ -103,6 +103,31 @@ public class PolicyContents {
         rewriteOptions);
   }
 
+  /**
+   * Creates an iceberg snapshot TTL policy content with default values.
+   *
+   * @return iceberg snapshot TTL policy content with defaults
+   */
+  public static PolicyContent icebergSnapshotTtl() {
+    return icebergSnapshotTtl(
+        IcebergSnapshotTtlContent.DEFAULT_RETENTION_DAYS,
+        IcebergSnapshotTtlContent.DEFAULT_RETAIN_LAST,
+        IcebergSnapshotTtlContent.DEFAULT_STREAM_RESULTS);
+  }
+
+  /**
+   * Creates an iceberg snapshot TTL policy content.
+   *
+   * @param retentionDays snapshot retention window in days
+   * @param retainLast minimum number of ancestor snapshots to keep
+   * @param streamResults whether {@code expire_snapshots} should stream results
+   * @return iceberg snapshot TTL policy content
+   */
+  public static PolicyContent icebergSnapshotTtl(
+      long retentionDays, long retainLast, boolean streamResults) {
+    return new IcebergSnapshotTtlContent(retentionDays, retainLast, streamResults);
+  }
+
   private PolicyContents() {}
 
   /**

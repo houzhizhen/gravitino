@@ -31,6 +31,7 @@ import org.apache.gravitino.maintenance.optimizer.common.OptimizerEnv;
 import org.apache.gravitino.maintenance.optimizer.common.conf.OptimizerConfig;
 import org.apache.gravitino.maintenance.optimizer.common.util.GravitinoClientUtils;
 import org.apache.gravitino.policy.IcebergDataCompactionContent;
+import org.apache.gravitino.policy.IcebergSnapshotTtlContent;
 
 /** Submits optimizer jobs to Gravitino using job template adapters. */
 public class GravitinoJobSubmitter implements JobSubmitter {
@@ -49,7 +50,9 @@ public class GravitinoJobSubmitter implements JobSubmitter {
   private final Map<String, Class<? extends GravitinoJobAdapter>> jobAdapters =
       ImmutableMap.of(
           IcebergDataCompactionContent.JOB_TEMPLATE_NAME_VALUE,
-          GravitinoCompactionJobAdapter.class);
+          GravitinoCompactionJobAdapter.class,
+          IcebergSnapshotTtlContent.JOB_TEMPLATE_NAME_VALUE,
+          GravitinoSnapshotTtlJobAdapter.class);
 
   @Override
   public String name() {
